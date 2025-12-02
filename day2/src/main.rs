@@ -19,7 +19,10 @@ fn task1() {
         let start_end: Vec<u64> = val_range.split("-")
             .map(|val| val.parse::<u64>().expect("range values should be numeric"))
             .collect();
-        let num_invalid: Vec<String>= (start_end[0] .. start_end[1]+1).map(|val| val.to_string()).filter(|id| regex.is_match(&id).unwrap()).collect();
+        let num_invalid: Vec<String>= (start_end[0] .. start_end[1]+1)
+            .map(|val| val.to_string())
+            .filter(|id| regex.is_match(&id).unwrap())
+            .collect();
         for num in num_invalid {
             total_invalid += num.parse::<u64>().expect("value should be numeric");
         }
@@ -40,7 +43,10 @@ fn task2() {
         let start_end: Vec<u64> = val_range.split("-")
             .map(|val| val.parse::<u64>().expect("range values should be numeric"))
             .collect();
-        let num_invalid: Vec<String>= (start_end[0] .. start_end[1]+1).map(|val| val.to_string()).filter(|id| regex.is_match(&id).unwrap()).collect();
+        let num_invalid: Vec<String>= (start_end[0] .. start_end[1]+1)
+            .map(|val| val.to_string())
+            .filter(|id| regex.is_match(&id).unwrap())
+            .collect();
         for num in num_invalid {
             total_invalid += num.parse::<u64>().expect("value should be numeric");
         }
