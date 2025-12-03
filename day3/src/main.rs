@@ -43,13 +43,12 @@ fn task2() {
         
         let mut working_joltage = vec![0; 12];
         for jolt in joltages {
-            let mut moved = false;
             for i in 0..11 {
-                if !moved && working_joltage[i+1] > working_joltage[i] {
+                if working_joltage[i+1] > working_joltage[i] {
                     working_joltage[i] = working_joltage[i+1];
                     working_joltage.remove(i+1);
                     working_joltage.push(0);
-                    moved = true;
+                    break;
                 }
             }
             
